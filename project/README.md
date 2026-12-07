@@ -64,6 +64,20 @@ MongoDB Database (Mongoose ODM)
 
 ---
 
+## Deployment (Vercel + Render + MongoDB Atlas)
+
+This deployment configuration is intended for a **demo with synthetic data only**. Uploaded files are stored on the backend's local filesystem and are not durable on Render's free service. Do not store real patient information until persistent private file storage and a production security/compliance review are in place.
+
+1. Create a MongoDB Atlas database and database user. Copy the application connection string; replace its password placeholder and include the database name `abha_health_platform`. Configure Atlas network access for the Render service.
+2. In Render, create a Blueprint from this repository using [`render.yaml`](../render.yaml). The API service uses `project/backend` as its root. Set `MONGODB_URI` to the Atlas connection string. Render generates `JWT_SECRET` and `DATA_ENCRYPTION_KEY`.
+3. In Vercel, import the repository and set the project root directory to `project/frontend`. The included [`vercel.json`](./frontend/vercel.json) configures the React build and client-side routes.
+4. Add the Vercel production URL to the Render API's `CORS_ORIGIN` environment variable (for example, `https://your-app.vercel.app`). Set Vercel's `REACT_APP_API_URL` environment variable to `https://<your-render-service>.onrender.com/api`, then redeploy the frontend.
+5. Verify the API at `https://<your-render-service>.onrender.com/api/health`, then test the frontend login and API connection.
+
+Keep Atlas credentials and provider secrets in provider environment settings only; do not commit them or put them in the frontend. The Render free service may sleep when idle, so the first API request can take longer.
+
+Registration OTP delivery requires a configured SMS provider. Demo OTP exposure remains disabled in production.
+
 ## Setup & Running Locally
 
 ### Prerequisites

@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: one-nation-one-health-record-api
+    runtime: node
+    plan: free
+    rootDir: project/backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATA_ENCRYPTION_KEY
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: ALLOW_DEMO_OTP
+        value: "false"
+      - key: ABDM_DEMO_MODE
+        value: "true"
