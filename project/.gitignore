@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+backend/.env
+frontend/.env
+
+frontend/build/
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+dist/
+build/
+.DS_Store
+Thumbs.db
+*.log
