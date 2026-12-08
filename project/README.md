@@ -132,6 +132,17 @@ SSL_CERT_PATH=/path/to/fullchain.pem
 
 > You can also preview every dashboard without a backend connection using **Quick Demo Preview (Offline Mode)** on `/login`.
 
+### Creating a production administrator
+
+Admin self-registration is disabled. To create an admin in a live database, deploy the backend with the `bootstrap:admin` script, then run it once from a trusted interactive terminal with the backend's production `MONGODB_URI` configured:
+
+```bash
+cd project/backend
+npm run bootstrap:admin -- <admin-email>
+```
+
+The script prompts for and hides a password, enforces the platform password policy, and refuses to overwrite an existing account. Use a unique password of at least 8 characters with uppercase, lowercase, a number, and a special character. Do not use the demo seed command on a live database; it clears existing collections.
+
 ---
 
 ## Key API Endpoints
